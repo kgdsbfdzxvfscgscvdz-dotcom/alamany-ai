@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALAMANY AI</title>
+
 <style>
 :root{
   --bg:#080808;
@@ -19,51 +20,38 @@
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Tahoma,sans-serif;
-  min-height:100vh;
+  font-family:Arial,Tahoma,sans-serif;min-height:100vh;
 }
 button,input,textarea{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
 
-/* LOADING SCREEN */
+/* LOADING */
 #loader{
- position:fixed;inset:0;z-index:9999;
- background:#050505;display:flex;
- align-items:center;justify-content:center;
+ position:fixed;inset:0;z-index:9999;background:#050505;
+ display:flex;align-items:center;justify-content:center;
  flex-direction:column;padding:25px;
  transition:opacity .7s,visibility .7s;
 }
 #loader.hide{opacity:0;visibility:hidden}
-.loader-logo{
- font-size:34px;font-weight:900;letter-spacing:2px;
- margin-bottom:12px;
-}
+.loader-logo{font-size:34px;font-weight:900;letter-spacing:2px;margin-bottom:12px}
 .loader-logo span{color:var(--orange)}
-.loader-sub{
- color:#aaa;font-size:12px;letter-spacing:2px;
- margin-bottom:35px;
-}
+.loader-sub{color:#aaa;font-size:12px;letter-spacing:2px;margin-bottom:35px}
 .progress-box{
- width:min(340px,90%);height:9px;
- background:#222;border-radius:20px;overflow:hidden;
- border:1px solid #333;
+ width:min(340px,90%);height:9px;background:#222;
+ border-radius:20px;overflow:hidden;border:1px solid #333;
 }
 .progress{
  height:100%;width:0%;
  background:linear-gradient(90deg,var(--red),var(--orange),var(--gold));
- border-radius:20px;transition:width .08s;
- box-shadow:0 0 15px #ff6500;
+ border-radius:20px;transition:width .08s;box-shadow:0 0 15px #ff6500;
 }
 .percent{margin-top:12px;color:var(--gold);font-size:13px}
-.creator{
- margin-top:45px;text-align:center;
- line-height:1.9;font-size:12px;color:#aaa;
- letter-spacing:1px;
-}
+.creator{margin-top:45px;text-align:center;line-height:1.9;font-size:12px;color:#aaa;letter-spacing:1px}
 .creator strong{display:block;color:white;font-size:14px}
 .creator small{color:var(--orange)}
 
-/* MAIN */
+/* HEADER */
 header{
  display:flex;align-items:center;justify-content:space-between;
  padding:17px 5%;border-bottom:1px solid #242424;
@@ -72,10 +60,8 @@ header{
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--orange)}
 .header-right{display:flex;gap:10px;align-items:center}
-.status{
- color:#aaa;font-size:11px;border:1px solid #333;
- padding:7px 10px;border-radius:20px;
-}
+.status{color:#aaa;font-size:11px;border:1px solid #333;padding:7px 10px;border-radius:20px}
+
 main{max-width:1050px;margin:35px auto;padding:0 17px}
 .hero{text-align:center;margin:35px 0}
 .hero h1{font-size:34px;margin:0 0 12px}
@@ -89,8 +75,7 @@ main{max-width:1050px;margin:35px auto;padding:0 17px}
 .panel{
  background:linear-gradient(145deg,#151515,#0d0d0d);
  border:1px solid #292929;border-radius:17px;
- padding:20px;margin-bottom:18px;
- box-shadow:0 10px 35px #0008;
+ padding:20px;margin-bottom:18px;box-shadow:0 10px 35px #0008;
 }
 .panel-title{
  font-size:15px;font-weight:bold;margin-bottom:16px;
@@ -100,39 +85,29 @@ main{max-width:1050px;margin:35px auto;padding:0 17px}
  content:"";width:4px;height:18px;
  background:var(--orange);border-radius:5px;
 }
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
-.field label{
- display:block;color:#bbb;font-size:12px;margin-bottom:8px;
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;color:#bbb;font-size:12px;margin-bottom:8px}
 .custom-select{position:relative}
 .select-btn{
  width:100%;background:#1b1b1b;color:white;
- border:1px solid #333;border-radius:11px;
- padding:14px;text-align:right;display:flex;
- justify-content:space-between;align-items:center;
- transition:.2s;
+ border:1px solid #333;border-radius:11px;padding:14px;
+ text-align:right;display:flex;justify-content:space-between;
+ align-items:center;transition:.2s;
 }
-.select-btn:hover,.select-btn.active{
- border-color:var(--orange);box-shadow:0 0 12px #ff710022;
-}
+.select-btn:hover,.select-btn.active{border-color:var(--orange);box-shadow:0 0 12px #ff710022}
 .select-btn .chosen{display:flex;align-items:center;gap:9px}
 .arrow{color:var(--gold)}
 .options{
  display:none;position:absolute;top:calc(100% + 7px);
  right:0;left:0;max-height:230px;overflow-y:auto;
- background:#171717;border:1px solid #444;
- border-radius:12px;z-index:50;padding:6px;
- box-shadow:0 12px 30px #000;
+ background:#171717;border:1px solid #444;border-radius:12px;
+ z-index:50;padding:6px;box-shadow:0 12px 30px #000;
 }
 .options.show{display:block;animation:drop .18s ease}
 @keyframes drop{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 .option{
  padding:11px;border-radius:8px;display:flex;
- justify-content:space-between;align-items:center;
- cursor:pointer;font-size:13px;
+ justify-content:space-between;align-items:center;cursor:pointer;font-size:13px;
 }
 .option:hover{background:#292929}
 .option.selected{background:#ff710022;color:var(--gold)}
@@ -141,8 +116,7 @@ main{max-width:1050px;margin:35px auto;padding:0 17px}
 textarea{
  width:100%;min-height:155px;resize:vertical;
  background:#090909;color:white;border:1px solid #333;
- border-radius:12px;padding:15px;outline:none;
- line-height:1.8;
+ border-radius:12px;padding:15px;outline:none;line-height:1.8;
 }
 textarea:focus{border-color:var(--orange)}
 textarea::placeholder{color:#666}
@@ -157,14 +131,11 @@ textarea::placeholder{color:#666}
  box-shadow:inset 0 0 12px #ff710011;
 }
 .mode small{display:block;margin-top:5px;color:#888;font-size:10px}
-.checkline{
- display:flex;align-items:center;gap:10px;
- color:#bbb;font-size:13px;margin-top:16px;
-}
+.checkline{display:flex;align-items:center;gap:10px;color:#bbb;font-size:13px;margin-top:16px}
 .checkline input{accent-color:var(--orange);width:17px;height:17px}
 .generate{
- width:100%;margin-top:20px;padding:16px;
- border:0;border-radius:12px;color:white;font-weight:bold;
+ width:100%;margin-top:20px;padding:16px;border:0;
+ border-radius:12px;color:white;font-weight:bold;
  background:linear-gradient(100deg,var(--red),var(--orange),#d99b19);
  box-shadow:0 5px 22px #ff4c002a;
 }
@@ -185,10 +156,7 @@ textarea::placeholder{color:#666}
  border-radius:11px;min-height:130px;padding:15px;
  color:#ddd;font-size:13px;line-height:1.8;
 }
-footer{
- text-align:center;padding:25px 10px;color:#777;
- border-top:1px solid #222;font-size:11px;line-height:2;
-}
+footer{text-align:center;padding:25px 10px;color:#777;border-top:1px solid #222;font-size:11px;line-height:2}
 footer strong{color:var(--orange)}
 @media(max-width:600px){
  .grid{grid-template-columns:1fr}
@@ -199,9 +167,9 @@ footer strong{color:var(--orange)}
 }
 </style>
 </head>
+
 <body>
 
-<!-- LOADING -->
 <div id="loader">
  <div class="loader-logo">ALAMANY <span>AI</span></div>
  <div class="loader-sub">YOUR PROGRAMMING ASSISTANT</div>
@@ -279,7 +247,7 @@ footer strong{color:var(--orange)}
   </div>
   <label class="checkline">
    <input type="checkbox" id="webSearch">
-   <span id="webLabel">السماح بالبحث على الويب (يتطلب ربط الخادم)</span>
+   <span id="webLabel">السماح بالبحث على الويب</span>
   </label>
  </section>
 
@@ -309,6 +277,11 @@ footer strong{color:var(--orange)}
 </footer>
 
 <script>
+
+/* BACKEND CONNECTION */
+const WORKER_URL =
+ "https://alamany-ai-backend.kgdsbfdzxvfscgscvdz.workers.dev/";
+
 /* LOADING BAR */
 let load=0;
 const loadingTimer=setInterval(()=>{
@@ -340,6 +313,7 @@ const programs=[
 ];
 
 const programOptions=document.getElementById("programOptions");
+
 programs.forEach(([name,icon])=>{
  const item=document.createElement("div");
  item.className="option"+(name==="HTML"?" selected":"");
@@ -357,6 +331,7 @@ function toggleMenu(id){
  options.classList.toggle("show");
  btn.classList.toggle("active");
 }
+
 document.addEventListener("click",e=>{
  if(!e.target.closest(".custom-select")){
   document.querySelectorAll(".options").forEach(el=>el.classList.remove("show"));
@@ -373,7 +348,10 @@ function chooseProgram(name,icon){
  });
  const selected=[...document.querySelectorAll("#programOptions .option")]
   .find(el=>el.textContent.includes(name));
- if(selected){selected.classList.add("selected");selected.querySelector(".check").textContent="✓"}
+ if(selected){
+  selected.classList.add("selected");
+  selected.querySelector(".check").textContent="✓";
+ }
  closeMenus();
 }
 
@@ -381,9 +359,10 @@ function chooseAnswer(lang,label){
  answerLang=lang;
  document.getElementById("answerChosen").textContent=label;
  document.querySelectorAll("#answerMenu .option").forEach(el=>{
-  el.classList.toggle("selected",el.textContent.includes(label.replace(/^.*? /,"")));
+  const selected=el.textContent.includes(lang==="Arabic"?"العربية":"English");
+  el.classList.toggle("selected",selected);
   const check=el.querySelector(".check");
-  if(check)check.textContent=el.classList.contains("selected")?"✓":"";
+  if(check)check.textContent=selected?"✓":"";
  });
  closeMenus();
 }
@@ -394,17 +373,20 @@ function chooseLang(lang,label){
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.getElementById("langChosen").textContent=label;
  document.querySelectorAll("#langMenu .option").forEach(el=>{
-  el.classList.toggle("selected",el.textContent.includes(label.replace(/^.*? /,"")));
+  const selected=el.textContent.includes(lang==="ar"?"العربية":"English");
+  el.classList.toggle("selected",selected);
   const check=el.querySelector(".check");
-  if(check)check.textContent=el.classList.contains("selected")?"✓":"";
+  if(check)check.textContent=selected?"✓":"";
  });
  translatePage();
  closeMenus();
 }
+
 function closeMenus(){
  document.querySelectorAll(".options").forEach(el=>el.classList.remove("show"));
  document.querySelectorAll(".select-btn").forEach(el=>el.classList.remove("active"));
 }
+
 function setMode(value){
  mode=value;
  document.getElementById("autoMode").classList.toggle("active",value==="AUTO");
@@ -423,7 +405,7 @@ function translatePage(){
   modeTitle:ar?'وضع التشغيل':'Operation Mode',
   autoDesc:ar?'إعداد تلقائي':'Automatic setup',
   proDesc:ar?'إعداد احترافي':'Professional setup',
-  webLabel:ar?'السماح بالبحث على الويب (يتطلب ربط الخادم)':'Allow web search (requires backend connection)',
+  webLabel:ar?'السماح بالبحث على الويب':'Allow web search',
   requestTitle:ar?'اكتب طلبك':'Write Your Request',
   placeholder:ar?'اكتب وصف المشروع أو الكود الذي تريد إنشاءه...':'Describe the project or code you want to create...',
   generateBtn:ar?'✦ إنشاء المشروع':'✦ Generate Project',
@@ -432,6 +414,7 @@ function translatePage(){
   downloadBtn:ar?'تنزيل':'Download',
   clearBtn:ar?'مسح':'Clear'
  };
+
  Object.keys(t).forEach(id=>{
   const el=document.getElementById(id);
   if(el){
@@ -442,41 +425,135 @@ function translatePage(){
  document.getElementById("prompt").placeholder=t.placeholder;
 }
 
-/* GENERATOR INTERFACE */
-function generate(){
+/* REAL AI GENERATOR */
+async function generate(){
+
  const prompt=document.getElementById("prompt").value.trim();
  const result=document.getElementById("result");
+ const button=document.getElementById("generateBtn");
+ const webSearch=document.getElementById("webSearch").checked;
+
  if(!prompt){
-  result.textContent=siteLang==="ar"?"من فضلك اكتب وصف المشروع أولاً.":"Please enter your project description first.";
+  result.textContent=siteLang==="ar"
+   ?"من فضلك اكتب وصف المشروع أولاً."
+   :"Please enter your project description first.";
   return;
  }
+
+ button.disabled=true;
+ button.textContent=siteLang==="ar"
+  ?"جاري الاتصال بالذكاء الاصطناعي..."
+  :"Connecting to AI...";
+
  result.textContent=siteLang==="ar"
- ? "واجهة ALAMANY AI جاهزة، لكن محرك الذكاء الاصطناعي لم يتم ربطه بالخادم بعد.\n\nإعدادات طلبك:\nلغة البرمجة: "+program+"\nوضع التشغيل: "+mode+"\nلغة الإجابة: "+answerLang+"\nالبحث على الويب: "+(document.getElementById("webSearch").checked?"مطلوب":"غير مطلوب")+"\n\nالطلب:\n"+prompt
- : "ALAMANY AI interface is ready, but the AI engine has not been connected to a backend yet.\n\nYour request settings:\nProgramming language: "+program+"\nMode: "+mode+"\nResponse language: "+answerLang+"\nWeb search: "+(document.getElementById("webSearch").checked?"Requested":"Not requested")+"\n\nPrompt:\n"+prompt;
-}
-function copyResult(){
- const text=document.getElementById("result").textContent;
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text).then(()=>alert(siteLang==="ar"?"تم النسخ":"Copied"));
- }else{
-  const area=document.createElement("textarea");
-  area.value=text;document.body.appendChild(area);
-  area.select();document.execCommand("copy");area.remove();
-  alert(siteLang==="ar"?"تم النسخ":"Copied");
+  ?"جاري إرسال طلبك إلى ALAMANY AI...\nيرجى الانتظار."
+  :"Sending your request to ALAMANY AI...\nPlease wait.";
+
+ try{
+
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    prompt:
+     "Answer language: "+answerLang+
+     "\n\nUser request:\n"+prompt,
+    language:program,
+    mode:mode,
+    webSearch:webSearch
+   })
+  });
+
+  let data;
+
+  try{
+   data=await response.json();
+  }catch(e){
+   throw new Error(
+    siteLang==="ar"
+     ?"الخادم أرسل استجابة غير مفهومة."
+     :"The server returned an invalid response."
+   );
+  }
+
+  if(!response.ok || !data.success){
+   throw new Error(data.error || "AI request failed");
+  }
+
+  result.textContent=data.result || (
+   siteLang==="ar"
+    ?"لم تصل نتيجة من الذكاء الاصطناعي."
+    :"No result received from AI."
+  );
+
+ }catch(error){
+
+  console.error("ALAMANY AI Error:",error);
+
+  result.textContent=
+   (siteLang==="ar"
+    ?"حدث خطأ أثناء الاتصال:\n"
+    :"Connection error:\n")+
+   error.message+
+   (siteLang==="ar"
+    ?"\n\nراجع إعدادات الخادم وحاول مرة أخرى."
+    :"\n\nCheck the backend settings and try again.");
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent=siteLang==="ar"
+   ?"✦ إنشاء المشروع"
+   :"✦ Generate Project";
  }
 }
+
+/* COPY */
+function copyResult(){
+ const text=document.getElementById("result").textContent;
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>{
+   alert(siteLang==="ar"?"تم النسخ":"Copied");
+  }).catch(()=>{
+   fallbackCopy(text);
+  });
+ }else{
+  fallbackCopy(text);
+ }
+}
+
+function fallbackCopy(text){
+ const area=document.createElement("textarea");
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ document.execCommand("copy");
+ area.remove();
+ alert(siteLang==="ar"?"تم النسخ":"Copied");
+}
+
+/* DOWNLOAD */
 function downloadResult(){
  const text=document.getElementById("result").textContent;
  const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download="ALAMANY-AI.txt";a.click();
+ a.href=url;
+ a.download="ALAMANY-AI.txt";
+ a.click();
  URL.revokeObjectURL(url);
 }
+
+/* CLEAR */
 function clearResult(){
- document.getElementById("result").textContent=siteLang==="ar"?"ستظهر النتيجة هنا...":"Your result will appear here...";
+ document.getElementById("result").textContent=
+  siteLang==="ar"?"ستظهر النتيجة هنا...":"Your result will appear here...";
  document.getElementById("prompt").value="";
 }
+
 </script>
 </body>
 </html>
